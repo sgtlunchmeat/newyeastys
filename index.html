@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The New Yeasty Chronicle — The Field Journal of Vrondor Grumbledrum</title>
+<style>
+  :root{
+    --parchment:#f2e8d5;
+    --parchment-2:#e9dcc3;
+    --ink:#241c14;
+    --ink-soft:#5a4b3a;
+    --ink-faint:#8b7a63;
+    --rule:#c9b795;
+    --oxblood:#7a2b1e;
+    --gold:#a8802b;
+    --cream:#faf5ea;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #fbf4e6 0%, transparent 60%),
+      linear-gradient(180deg, var(--parchment) 0%, var(--parchment-2) 100%);
+    color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    font-size:18px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- seal ---------- */
+  .seal{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:2.2rem 1rem .4rem;
+  }
+  .seal img{
+    width:min(190px,42vw);
+    height:auto;
+    display:block;
+    border-radius:50%;
+    box-shadow:0 6px 18px rgba(60,36,14,.35);
+  }
+  figure.seal{
+    margin:0;
+    flex-direction:column;
+    gap:.5rem;
+  }
+  figure.seal figcaption{
+    display:block;
+    text-align:center;
+    font-variant:small-caps;
+    letter-spacing:.2em;
+    font-size:.68rem;
+    color:var(--ink-faint);
+  }
+
+  /* ---------- masthead ---------- */
+  header.masthead{
+    border-bottom:3px double var(--rule);
+    background:linear-gradient(180deg, #fdf8ec, #f4ead6);
+    padding:1.6rem 1.25rem 1.6rem;
+    text-align:center;
+  }
+  .masthead .kicker{
+    font-variant:small-caps;
+    letter-spacing:.28em;
+    font-size:.72rem;
+    color:var(--oxblood);
+    margin:0 0 .7rem;
+  }
+  .masthead h1{
+    margin:0;
+    font-size:clamp(2rem,5.4vw,3.4rem);
+    font-weight:600;
+    letter-spacing:.01em;
+    line-height:1.05;
+  }
+  .masthead h1 em{
+    display:block;
+    font-size:.36em;
+    font-style:italic;
+    letter-spacing:.05em;
+    color:var(--ink-soft);
+    font-weight:400;
+    margin-top:.7rem;
+  }
+  .masthead .byline{
+    margin:1.1rem auto 0;
+    max-width:52ch;
+    font-size:.92rem;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+  .ornament{
+    color:var(--gold);
+    letter-spacing:.6em;
+    font-size:.85rem;
+    margin-top:1.2rem;
+  }
+
+  /* ---------- layout ---------- */
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 1.25rem 5rem;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 300px;
+    gap:3.5rem;
+    align-items:start;
+  }
+  @media (max-width:860px){
+    .wrap{grid-template-columns:1fr;gap:2rem;}
+  }
+
+  /* ---------- nav ---------- */
+  nav.filters{
+    position:sticky;
+    top:0;
+    z-index:20;
+    display:flex;
+    flex-wrap:wrap;
+    gap:.5rem;
+    align-items:center;
+    padding:.85rem 1.25rem;
+    background:rgba(250,245,234,.94);
+    border-bottom:1px solid var(--rule);
+    backdrop-filter:blur(4px);
+  }
+  nav.filters .label{
+    font-variant:small-caps;
+    letter-spacing:.18em;
+    font-size:.72rem;
+    color:var(--ink-faint);
+    margin-right:.35rem;
+  }
+  button.chip{
+    font:inherit;
+    font-size:.82rem;
+    letter-spacing:.03em;
+    padding:.32rem .85rem;
+    border:1px solid var(--rule);
+    border-radius:999px;
+    background:var(--cream);
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:all .16s ease;
+  }
+  button.chip:hover{border-color:var(--gold);color:var(--ink);}
+  button.chip[aria-pressed="true"]{
+    background:var(--oxblood);
+    border-color:var(--oxblood);
+    color:#fdf6e8;
+  }
+
+  /* ---------- posts ---------- */
+  main{padding-top:2.2rem;}
+  article.post{
+    margin:0 0 3.6rem;
+    padding-bottom:2.6rem;
+    border-bottom:1px solid var(--rule);
+    scroll-margin-top:4.5rem;
+  }
+  article.post:last-child{border-bottom:none;}
+  article.post[hidden]{display:none;}
+
+  .dateline{
+    font-variant:small-caps;
+    letter-spacing:.16em;
+    font-size:.78rem;
+    color:var(--gold);
+    margin-bottom:.4rem;
+  }
+  article.post h2{
+    font-size:clamp(1.4rem,3vw,1.95rem);
+    line-height:1.18;
+    margin:0 0 .55rem;
+    font-weight:600;
+  }
+  .postmeta{
+    font-size:.76rem;
+    color:var(--ink-faint);
+    font-style:italic;
+    margin-bottom:1.25rem;
+  }
+  .postmeta .tag{
+    display:inline-block;
+    font-style:normal;
+    font-variant:small-caps;
+    letter-spacing:.1em;
+    border:1px solid var(--rule);
+    border-radius:3px;
+    padding:0 .4rem;
+    margin-left:.35rem;
+    color:var(--ink-soft);
+    background:var(--cream);
+  }
+  article.post p{margin:0 0 1.05rem;}
+  article.post p:first-of-type::first-letter{
+    float:left;
+    font-size:3.1rem;
+    line-height:.82;
+    padding:.08em .12em 0 0;
+    color:var(--oxblood);
+    font-weight:600;
+  }
+  article.post blockquote{
+    margin:1.4rem 0;
+    padding:.4rem 0 .4rem 1.15rem;
+    border-left:3px solid var(--gold);
+    font-style:italic;
+    color:var(--ink-soft);
+  }
+  .sig{
+    text-align:right;
+    font-style:italic;
+    color:var(--ink-soft);
+    margin-top:.4rem;
+  }
+  .essay p:first-of-type::first-letter{float:none;font-size:1em;color:inherit;padding:0;}
+
+  /* ---------- illustrations & battle maps ---------- */
+  figure.battlemap,
+  figure.plate{
+    margin:1.8rem 0 .4rem;
+    padding:.75rem;
+    background:var(--cream);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    box-shadow:0 1px 0 rgba(0,0,0,.04);
+  }
+  figure.battlemap img,
+  figure.plate img{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:2px;
+  }
+  figure.battlemap figcaption,
+  figure.plate figcaption{
+    margin-top:.6rem;
+    font-size:.78rem;
+    font-style:italic;
+    color:var(--ink-faint);
+    text-align:center;
+    line-height:1.45;
+  }
+
+  /* ---------- fallback when an image file is absent ---------- */
+  figure.battlemap img, figure.plate img, .seal img{
+    background:
+      repeating-linear-gradient(45deg, #efe4cf 0 10px, #e6d9c0 10px 20px);
+    color:var(--ink-faint);
+    font-size:.8rem;
+    min-height:60px;
+  }
+
+  /* ---------- sidebar ---------- */
+  aside{
+    position:sticky;
+    top:4.2rem;
+    padding-top:2.2rem;
+  }
+  @media (max-width:860px){aside{position:static;}}
+  .panel{
+    background:var(--cream);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:1.1rem 1.15rem 1.25rem;
+    margin-bottom:1.4rem;
+    box-shadow:0 1px 0 rgba(0,0,0,.03);
+  }
+  .panel h3{
+    font-variant:small-caps;
+    letter-spacing:.16em;
+    font-size:.78rem;
+    margin:0 0 .8rem;
+    color:var(--oxblood);
+    border-bottom:1px solid var(--rule);
+    padding-bottom:.5rem;
+  }
+  .panel p{font-size:.82rem;line-height:1.55;color:var(--ink-soft);margin:0 0 .6rem;}
+  .panel p:last-child{margin-bottom:0;}
+
+  .roster{list-style:none;margin:0;padding:0;font-size:.82rem;}
+  .roster li{
+    display:flex;
+    gap:.8rem;
+    align-items:flex-start;
+    padding:.55rem 0;
+    border-bottom:1px dotted var(--rule);
+    color:var(--ink-soft);
+  }
+  .roster li:last-of-type{border-bottom:none;}
+
+  .roster a.portrait-link{
+    flex:0 0 58px;
+    display:block;
+    line-height:0;
+    text-decoration:none;
+  }
+  .roster .portrait{
+    width:58px;
+    height:58px;
+    object-fit:cover;
+    border-radius:50%;
+    border:1px solid var(--rule);
+    box-shadow:0 1px 2px rgba(0,0,0,.1);
+    background:repeating-linear-gradient(45deg,#efe4cf 0 6px,#e6d9c0 6px 12px);
+    color:var(--ink-faint);
+    font-size:.6rem;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .roster a.portrait-link:hover .portrait,
+  .roster a.portrait-link:focus-visible .portrait{
+    border-color:var(--gold);
+    box-shadow:0 0 0 2px rgba(168,128,43,.28);
+  }
+
+  .roster .who b{
+    display:block;
+    font-weight:600;
+    font-size:.86rem;
+    line-height:1.25;
+  }
+  .roster .who b a{
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px dotted var(--gold);
+  }
+  .roster .who b a:hover,
+  .roster .who b a:focus-visible{
+    color:var(--oxblood);
+    border-bottom-style:solid;
+    border-bottom-color:var(--oxblood);
+  }
+  .roster .who b a::after{
+    content:" \2197";
+    font-size:.72em;
+    color:var(--gold);
+    border:none;
+  }
+  .roster .who .epithet{
+    display:block;
+    font-size:.72rem;
+    font-variant:small-caps;
+    letter-spacing:.08em;
+    color:var(--oxblood);
+    margin:.1rem 0 .2rem;
+  }
+  .roster .who span.desc{
+    display:block;
+    font-size:.78rem;
+    line-height:1.45;
+  }
+  .roster-hint{
+    margin:.75rem 0 0;
+    padding-top:.55rem;
+    border-top:1px dotted var(--rule);
+    font-size:.72rem;
+    font-style:italic;
+    color:var(--ink-faint);
+  }
+
+  .monsters{list-style:none;margin:0;padding:0;font-size:.82rem;}
+  .monsters li{
+    display:flex;
+    gap:.55rem;
+    padding:.4rem 0;
+    border-bottom:1px dotted var(--rule);
+    color:var(--ink-soft);
+  }
+  .monsters li:last-child{border-bottom:none;}
+  .monsters .num{
+    flex:0 0 1.5rem;
+    color:var(--gold);
+    font-variant-numeric:tabular-nums;
+    font-weight:600;
+  }
+  .monsters .check{color:var(--oxblood);}
+  .monsters .pending{color:var(--ink-faint);font-style:italic;}
+  .countdown{list-style:none;margin:0;padding:0;font-size:.82rem;color:var(--ink-soft);}
+  .countdown li{
+    display:flex;
+    gap:.6rem;
+    padding:.35rem 0;
+    border-bottom:1px dotted var(--rule);
+  }
+  .countdown li:last-child{border-bottom:none;}
+  .countdown .day{
+    flex:0 0 3.2rem;
+    font-variant:small-caps;
+    letter-spacing:.06em;
+    color:var(--oxblood);
+  }
+  .countdown .day.arith{color:var(--ink-faint);}
+
+  .doclinks{list-style:none;margin:0;padding:0;font-size:.84rem;}
+  .doclinks li{
+    padding:.5rem 0;
+    border-bottom:1px dotted var(--rule);
+  }
+  .doclinks li:last-child{border-bottom:none;}
+  .doclinks a{
+    color:var(--oxblood);
+    text-decoration:none;
+    border-bottom:1px solid rgba(122,43,30,.35);
+  }
+  .doclinks a:hover{border-bottom-color:var(--oxblood);}
+  .doclinks span{
+    display:block;
+    font-size:.74rem;
+    color:var(--ink-faint);
+    font-style:italic;
+    margin-top:.15rem;
+  }
+
+  footer{
+    border-top:3px double var(--rule);
+    background:#fdf8ec;
+    padding:2rem 1.25rem 3rem;
+    text-align:center;
+    font-size:.84rem;
+    color:var(--ink-soft);
+  }
+  footer .slogan{
+    font-style:italic;
+    font-size:1rem;
+    color:var(--oxblood);
+    margin-bottom:.6rem;
+  }
+  footer .fine{font-size:.75rem;color:var(--ink-faint);margin-top:.8rem;}
+</style>
+</head>
+<body>
+
+<figure class="seal">
+  <img src="cryovain-seal.png" alt="A crimson wax seal stamped with the white dragon Cryovain — horned head and frost-spined neck in raised relief" width="420" height="420">
+  <figcaption>Sealed in wax — the white wyrm's device</figcaption>
+</figure>
+
+<header class="masthead">
+  <p class="kicker">The New Yeasty Chronicle</p>
+  <h1>The New Yeasty Chronicle
+    <em>Being a true and mostly sober account of the adventures of the Company of the Golden Stag, begun in Neverwinter in the year 1492 by Dale Reckoning</em>
+  </h1>
+  <p class="byline">Kept by Vrondor, son of the forges of Mirabar: tavern-keeper, sometime wizard, and keeper of the Twenty-Five Monsters of the Sword Coast.</p>
+  <div class="ornament">&#10022; &#10022; &#10022;</div>
+</header>
+
+<nav class="filters" aria-label="Filter entries">
+  <span class="label">Entries</span>
+  <button class="chip" data-filter="all" aria-pressed="true">All</button>
+  <button class="chip" data-filter="chronicle" aria-pressed="false">Chronicle</button>
+  <button class="chip" data-filter="essay" aria-pressed="false">Essays &amp; Notes</button>
+  <button class="chip" data-filter="epilogue" aria-pressed="false">After</button>
+</nav>
+
+<div class="wrap">
+<main>
+
+<!-- ===== 1 ===== -->
+<article class="post" data-cat="chronicle" id="p01">
+  <div class="dateline">14 Tarsakh, 1492 DR — Neverwinter</div>
+  <h2>The Night Ol' Yeasty's Burned</h2>
+  <div class="postmeta">Ol' Yeasty's, Neverwinter<span class="tag">Chronicle</span></div>
+
+  <p>The night began as any other. Bobby had been holding down the end of the bar for weeks — drowning her sorrows one tankard at a time, and acquiring, I regret to record, a number of bad habits along the way. Scrubjay watched her from across the room with the air of a man passing judgment and carrying a torch in the same fist, hating himself a little more with each evening that passed. I wiped glasses and said nothing. That is what a good bartender does.</p>
+
+  <p>It was late, and I was cleaning up, when Ura burst through the door breathing hard, her green cat eyes moving from one exit to another and back again. "It's time for us to make the move," she said. "Tonight's the night, it has to be. You're still in right?"</p>
+
+  <p>Before anyone could answer, there was a pounding on the door — the same door Ura had surreptitiously locked not a minute earlier. A voice on the other side demanded entry, or else that "the cat" be surrendered.</p>
+
+  <p>Ura and Scrubjay hauled Bobby into the storage room and shut the door. I went to answer the knocking.</p>
+
+  <p>There was a scuffle. I was lifted off my feet and set aside like a crate of empties while two thugs and their leader — a woman who gave her name as Meera — barged in and began turning over the taproom in search of Ura. I found better work for my hands and conjured a bonfire in the doorway, which put a stop to the two or three more thugs posted out front. The boar's head above the door caught first. It was, I noted with regret, a fine trophy.</p>
+
+  <p>Meera and one of her thugs made for the back room, where they found Bobby — rarely anything but nonplussed — and were shortly talked out the back door and into the alley, still pursuing a cat who was not there. The large half-orc, Jalf, wanted a different sort of satisfaction. He chose me. I obliged him.</p>
+
+  <p>The rest was a team effort: the four of us wailing on Jalf in the middle of my employer's taproom while Ol' Yeasty's burned merrily around us. We went out through the smoke, out of Neverwinter, and turned east into the woods — where Ura had heard tell of a mining camp near the old village of Phandalin that promised gold, glory and adventure.</p>
+
+  <p>I looked back only once. The sign was gone.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 2 ===== -->
+<article class="post essay" data-cat="essay" id="p02">
+  <div class="dateline">15 Tarsakh, 1492 DR — Somewhere east of Neverwinter</div>
+  <h2>On Combat as Smithery</h2>
+  <div class="postmeta">A professorial essay, composed during a long walk through the woods<span class="tag">Essay</span></div>
+
+  <p>Understanding the essence of combat, with all its confusion and complications, requires its reduction to a metaphor with which everyone is familiar: the forging of an axe. As any beardless boy in the Shield Mountains can tell you, combat and forgework both require three tools to ensure the successful application of violence. Each of them is vital and each of them has an individual function, yet all three must work together.</p>
+
+  <p>The <strong>hammer</strong> pounds the axe into shape and represents the striker role in combat. It must be swift and focused, banging and receding with precision. The <strong>anvil</strong> withstands blows against the axe and represents the defender. It must be durable and immovable so that the striker can limit their concerns to the enemy and not their own vulnerability. Finally, the <strong>grips</strong> hold the axe in place between the hammer and anvil and represent the support role. Whether by healing comrades or punishing the enemy, it provides control to the chaos.</p>
+
+  <p>Should any one part fail, the other two are endangered and the battle will be lost.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 3 ===== -->
+<article class="post" data-cat="chronicle" id="p03">
+  <div class="dateline">15 Tarsakh, 1492 DR — Neverwinter Woods</div>
+  <h2>We Walk in the Footsteps of Legends</h2>
+  <div class="postmeta">A clearing of reassuring geometry<span class="tag">Chronicle</span></div>
+
+  <p>The second day of our adventuring began with my education of the party — recently escaped from a rousing confrontation at my former drinking establishment under a cacophony of alarm bells into Neverwinter Woods — with the story of the Elven hero Shalendra Floshin, who departed Daggerford under similarly rushed circumstances. "My friends, we walk in the footsteps of legends!" I bellowed, shortly before realizing I had been stabbed and required rest. We found a clearing with a geometry I found curiously reassuring and set camp for the night.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 4 ===== -->
+<article class="post" data-cat="chronicle" id="p04">
+  <div class="dateline">16 Tarsakh, 1492 DR — Neverwinter Woods</div>
+  <h2>The Golden Stag</h2>
+  <div class="postmeta">Horns, runes, and a lesson in rhythm<span class="tag">Chronicle</span></div>
+
+  <p>Upon waking, I elected to construct a campfire to warm my friends and began gathering kindling. Occasionally my eyes being closer to the ground than my comrades proves advantageous, as it did in my discovery of numerous horns carved with Druidic runes. Lady Nyx deciphered them as numerical in nature and we committed ourselves to adorning the tree circle in adherence to its corresponding symbology. This initiative required multiple attempts as the team's aptitude for rhythmic coordination is not evenly distributed.</p>
+
+  <p>After a brief musical interlude, we were visited by a majestic golden stag. Lady Nyx was so arrested by his beauty that she stood several minutes in silent awe, which I later came to realize was her communicating with the beast telepathically. The silence provided a moment of contemplation during which I surmised that the horns we had arranged in the trees were in fact harnessing the gentle breeze to perform the music that had summoned the stag, and not the awkward non-sequitur I previously feared.</p>
+
+  <p>The stag bid us follow and aid his quest to circumvent impending disaster, but we had traveled barely a morning when we were intercepted by goblin ruffians who peppered him with arrows. Upon my sudden awareness that, of my adventuring companions, I alone had received formal combat training, I quickly assessed our foes and devised a battle formation. Miss Ura and I made quick work of two of the rogues, while Master Scrubjay — whose temperament I now confess I had assumed, out of generosity, to be lackadaisical (and not merely simple) — found his purpose and threw bolts of deathly energy to dispatch a third. The final goblin was hunted down by the nimble Miss Ura and brought back for questioning, while I tended to Lady Nyx, who had fallen in the chaos.</p>
+
+  <p>Alas, the stag succumbed to his wounds, leaving a void in our hearts that can only be filled with vengeance. We swore to make his quest our own even as we dressed our battle scars. It was a day of victories and defeats, but I feel the group has begun to understand its potential and progressed to a new level.</p>
+
+  <figure class="plate">
+    <img src="goblinbattle.png" alt="The goblin ambush in the clearing: goblin ruffians with bows and blades, the golden stag brought down among them, and the party's first true battle formation.">
+    <figcaption>The clearing, and the goblin ruffians who broke the stag's quest within a morning. A day of victories and defeats.</figcaption>
+  </figure>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 5 ===== -->
+<article class="post" data-cat="chronicle" id="p05">
+  <div class="dateline">17 Tarsakh, 1492 DR — Phandalin</div>
+  <h2>Slurp, or Slarf, or Possibly Steve</h2>
+  <div class="postmeta">An interrogation, a map, and a very expensive bottle of wine<span class="tag">Chronicle</span></div>
+
+  <p>As dawn broke the following morning, we were all relieved to see that Miss Ura's bindings had held and the goblin — who identified himself as Slurp, or Slarf, or possibly Steve (note: my memory for names runs a distant second to my memorization of spell incantations) — had not escaped. Master Scrubjay deployed a disarming, almost seductive, approach in his interrogation, offering food and water and a playful slap across the face. Soon Slurf was sharing intimate details about himself, his family (he is one of many brothers), and even drew a shockingly high-fidelity map of the immediate area. Seeing that he posed no threat and that in fact we shared a common enemy in the orcs, we released him and bid him fond farewell.</p>
+
+  <p>Armed with Slorp's map and Lady Nyx's arboreal affinity, we quickly navigated our way to Phandalin. Nestled into a valley at the foothills of the Sword Mountains, this quaint town had both a tavern to quench the thirst we had worked up on our travels and the adventurer's equivalent of a candy store: a job board. Over a conspicuously expensive bottle of wine, my oratory skills convinced the rest of the party we should urgently attend the damsel in distress. Our very presence seemed to calm the nervous gnomish tavern owner, Bartholomew Nubbins Jr., and his son, Bart III.</p>
+
+  <p>We also talked to the townmaster, but he was honestly a waste of time.</p>
+
+  <p>Arriving at the nearby windmill, we were greeted by the fearsome sight of a manticore laying siege. I was delighted, as a manticore is number sixteen on my list of Twenty-Five Monsters of the Sword Coast, and I hoped to cross it off. I spouted facts as we ran into battle: firstly, the manticore can eject spines from its tail as powerful as crossbow bolts; secondly, while exceedingly stupid it is capable of speech; thirdly, it often works in pairs or serves a master. These first two facts were immediately verified as the monstrosity set upon us. Miss Ura fired arrows from the shadows while Lady Nyx attempted to pin the beast with vines that I set ablaze. Ultimately it was Master Scrubjay's relentless magical blasts that felled it — but not before Scrubjay himself was torn to shreds.</p>
+
+  <p>Lady Nyx attends him this very moment as I take the pause to update my journal. The damsel, it turns out, is less distressed than the useless townmaster supposed, but twenty-five gold is twenty-five gold.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 6 ===== -->
+<article class="post" data-cat="chronicle" id="p06">
+  <div class="dateline">18 Tarsakh, 1492 DR — Phandalin</div>
+  <h2>Twenty-Five Gold, Slid Under the Door</h2>
+  <div class="postmeta">A packet of black root, a hummingbird shield, and a confession<span class="tag">Chronicle</span></div>
+
+  <p>We bid farewell to the windmill — a landscape forever etched into our memory as the first step in what will undoubtedly be a long journey of epic heroism — and returned to Phandalin. The townmaster paid our bounty, sliding each of the twenty-five gold pieces under the door one at a time, and we claimed the remainder of the day to patronize a number of the mountain town's quaint establishments. The first shop offered a typical array of foodstuffs and sundries — typical until Master Scrubjay's blossoming confidence as our chief negotiator unlocked access to supplementary contraband in the form of a black root powder, identified by Lady Nyx as a particularly potent poison of paralysis.</p>
+
+  <p>Our second stop was the armorer, where I had an opportunity to lighten a load I have been carrying since we departed Neverwinter. Namely: I fear that the call to adventure is louder in my own ears than in those of my colleagues, and that my insistence upon answering it is increasingly putting them at risk. Both Lady Nyx and Master Scrubjay have now suffered grievous wounds from our charging headlong into risk and reward; if they should meet their demise for my own selfish desires, I could not bear it. For decades I have filled my head with the lore of legendary heroes, but now, with intoxicating peril at my doorstep, my conscience warns I must safeguard my party so that we may face the danger together. To that end, I asked the armorer for thicker hides for Lady Nyx and tossed her leather to Master Scrubjay. All that remained to be acquired was a wooden shield, which was absent on the shelves, so we commissioned a custom job from the shopkeep, adorned with an angry hummingbird.</p>
+
+  <p>As the sun rose the next day, we set upon our second quest, that of informing a brace of local Dwarven prospectors of dragon sightings. We located them easily enough in an abandoned temple of Abbathor, that Dwarven god whose insatiable greed has long conflicted with my own upbringing in the Church of Hanseath. So desperate for the treasures deeper within, the Dwarves Dazlyn and Norbus agreed to Lady Ura's suggestion of a 75/25 split, provided we lend our considerable martial capabilities to aid them in clearing the temple of some insidious ochre jellies. I remain suspicious of Abbathor's infectious avarice, but if this quest is able to net upwards of fifty gold pieces, we may afford some proper armor for Master Scrubjay with greater coverage of his chest.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 7 ===== -->
+<article class="post" data-cat="chronicle" id="p07">
+  <div class="dateline">19 Tarsakh, 1492 DR — The Temple of Abbathor</div>
+  <h2>Ochre Jelly, and a Statue with Fathomless Eyes</h2>
+  <div class="postmeta">Scorpion formation, fire snake formation, and the sound of an explosion<span class="tag">Chronicle</span></div>
+
+  <p>Delving deeper into the murky bowels of the Temple of Abbathor, we arranged ourselves into a standard scorpion formation — Miss Ura scouting ahead, Lady Nyx and I as the claws, and Master Scrubjay forming the venomous tail — only to shuffle into a coiled fire snake formation once our scout spied the foreshadowed ochre jelly clinging to the ceiling. We provoked it to advance and our ranged attacks were sufficient to dispatch the loathsome creature, which cracked apart as it died like underbaked pottery, so my defensive position provided unnecessary cover. The way now cleared, I charged ahead and confirmed the area free of further combatants just as a second jelly descended from above, flattening me to the ground.</p>
+
+  <p>Miss Ura jumped to my aid, slashing in a uniquely unhelpful way, splitting the jelly into two equally frightful parts. While Lady Nyx helped me to my feet, Master Scrubjay launched a continuous barrage of the mystical blast that is fast becoming his trademark. A group effort finally removed the second jelly from the board, and I sprang into the air to bring my thunderous hammer down on the third and final one, giving it a vengeful response to the blow from above it had visited upon me.</p>
+
+  <p>After a brief respite we helped the Dwarven excavators, Dazlyn and Norbus, clear the temple of its treasures. My innate sense for the arcane led us to a secret room behind a cave-in, sparkling with a mysterious statue whose fathomless white eyes gazed upon us in silent judgment. Embedded in its chest, a glowing green gem beckoned us to yield to our darkest temptations of greed. Fearing one of us — possibly myself — would succumb and snatch the jewel, I summoned the remainder of my will to evacuate the hidden chamber. Moments after stepping into the sunlight, the party was staggered by an explosion deep within the temple, and the dusty figure of Norbus emerged, wailing that his partner was dead.</p>
+
+  <p>Our consolations would have to wait, as we realized we were not alone. A troop of orcs watched us from the nearby ravine. To arms!</p>
+
+  <figure class="battlemap">
+    <img src="orc-battle-map.png" alt="Hand-drawn battle map of the orc ambush outside the Temple of Abbathor: orcs massed to the north-west behind a green Entangle circle, Vrondor in the gap, Bobbi and Ura in the chambers to the east, Scrubjay below, with three red spell lines stretching from the caster positions toward the orc line.">
+    <figcaption>The orc line above the ravine — as marked out later, over wine. Note the green circle where the Entangle was meant to fall, and the three red lines of fire.</figcaption>
+  </figure>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 8 ===== -->
+<article class="post" data-cat="chronicle" id="p08">
+  <div class="dateline">20 Tarsakh, 1492 DR — The ravine above the temple</div>
+  <h2>The Game of Improvisational Insult</h2>
+  <div class="postmeta">A troupe of orcs, a golden box, and a limerick<span class="tag">Chronicle</span></div>
+
+  <p>Many things in Faerûn are not as they appear, and what struck me at first sight to be a troop of orcs was in truth a troupe of orcs. Replete in mirthful costumery but snarling threats nonetheless, the chief among them produced a golden box stuffed with cryptic scraps of parchment, upon each scrawled a single word. The game was improvisational insult. Master Scrubjay initiated, and his sound loss served as a sacrificial introduction for the remainder of the party to the game's rules — draw two words with which to construct an injury against your orcish opponent. Miss Ura fared better and shamed her partner handily. Lady Nyx refused to mete out violence and instead hurled a punishing compliment. With the benefit of observation and having spent intimate hours with a tome or two of poetry, I conjured a limerick so devastating that the orcs forewent a lyrical riposte and immediately drew their blades.</p>
+
+  <p>The subsequent battle was a blurred mess. Despite tactical preparation, our defensive line was soon in shambles — Master Scrubjay collapsed in a bloody heap, Miss Ura driven into the ruins behind, myself the lone victim of Lady Nyx's attempted ensnarement, and poor Norbus joining his beloved Dazlyn in death. Digging deep to find a wellspring of untapped power, Lady Nyx erupted healing energy upon Master Scrubjay even as she sprouted antlers and transformed into a mighty golden elk, which he delightedly mounted. She aimed her onslaught of horns and hooves at our foes while her tiefling rider blasted his deadly bursts of bones, and soon orcs were falling like raindrops in Kythorn.</p>
+
+  <p>Meanwhile, my own pulse pounded in my head like a drum. My heavy boots seemed to shed their weight in a deadly dance, and my axes sang through the air with violent music. I have been afraid of this calling. Denied it. The crafters of clan Grumbledrum know well the creative seduction where the air of inspiration is licked by flames of madness. For every flame casts a shadow; every passion conceals an obsession. In the darkness of Mirabar I witnessed the towering forge furnaces create — but also consume. After the revelry, there is a reckoning. When my axes came to rest in silence at last, I paused to catch my breath. The orcs were dead.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 9 ===== -->
+<article class="post" data-cat="chronicle" id="p09">
+  <div class="dateline">21 Tarsakh, 1492 DR — Phandalin to Gnomengarde</div>
+  <h2>A Dwarven Dirge at a Cracked Mountain</h2>
+  <div class="postmeta">A white wyrm, a round of applejack, and the gates of Gnomengarde<span class="tag">Chronicle</span></div>
+
+  <p>Swirling motes of dust settled upon the battlefield as dusk in turn settled upon the valley. We mourned the fallen, laying the body of Norbus to rest on the altar of Abbathor and cracking the mountain with the remaining explosive at the height of a Dwarven dirge, to entomb him forever. Miss Ura, ever vigilant, cautioned would-be trespassers by decorating camp with the severed heads of our orcish opponents, and we slept at last. We woke heavy with chill and exhausted from yesterday's adventures, electing a trepidatious trajectory toward Phandalin to minimize exposure to additional difficulty. It proved the wise play, as our journey was soon interrupted: the sun was eclipsed by the silhouette of a white wyrm whose thunderous wings beat an icy horror into each of us.</p>
+
+  <p>This same fear had snaked into the hearts of Phandalin. Spending our bounty from the townmaster at the decidedly unmirthful tavern, it seemed the town was resigned to inevitability and despairing a draconic demise. A round of rousing oration paired with potent applejack did wonders to kindle a finer mood. Rest did us good, and the next morning, after Miss Ura purchased an elegant milky-white dagger from Laneen the armorer, we embarked upon our third chore for the beleaguered townmaster: Gnomengarde.</p>
+
+  <p>The entry to the gnomish stronghold was adorned with a playful spectrum of fungus, which we soon discovered played a starring role in gnomish cuisine. Cooks admitted that the hold was paralyzed by paranoia, Kings Korboz and Unverth secluded under threats of Changeling infiltration. Crossing rope bridges, dodging automated bolt-hurling contraptions, and taking care to spare dutiful guards from our typical quantity of harm, we slowly made our way to a chamber of spinning blades in hopes of receiving audience with the advisors Fibblestib and Dabbledob. We must remember our purpose here — namely, to acquire a machine that may prove its worth against the dragon's threat — and avoid unnecessary entanglement in their petty political squabbles, regardless of how delightful our gnomish comrades are named. Serious face, Vrondor. Serious face.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 10 ===== -->
+<article class="post" data-cat="chronicle" id="p10">
+  <div class="dateline">22 Tarsakh, 1492 DR — Gnomengarde</div>
+  <h2>A Bowl of Waterdeep Coleslaw</h2>
+  <div class="postmeta">Spinning blades, quarreling seneschals, and three mimics in the cellar<span class="tag">Chronicle</span></div>
+
+  <p>It may be logically presumed that when a soul is forewarned that the way ahead contains a chamber of spinning blades, he shall be reasonably prepared; yet when the winding corridors of the gnomish stronghold turned a corner to unveil a room of floor-to-ceiling towers, each clad with razor-sharpened greatswords, spinning with such ferocity that elf, dwarf, tiefling and tabaxi would instantly become a bowl of Waterdeep coleslaw, the sight remained nevertheless startling. Lady Nyx attempted in vain to whip the mechanism's lever with a vine of thorns and was rewarded by the wild magic embedded in the walls with sapphire-tinged skin and an aura of cheerful twinkles. With the benefit of Miss Ura's aid, I hurled myself headlong into the machine, thrust my trusty warhammer into its gears long enough for the company to pass, and — save for a trimmed mustache — emerged remarkably unscathed.</p>
+
+  <p>The ceaseless quarreling of seneschals filled the next room. Fibblestib and Dabbledob endlessly debated rival solutions to free their monarchs from the paranoia that imprisoned them within the royal bedchamber. We persuaded the two to allow us to speak directly with their sovereigns, who, in turn, consented to the engagement of our adventuring prowess to dispel whatever terrors left them trembling behind the curtains of their canopy bed, or even glued to its bedpost. Their harrowing accounts led us to the wine cellar — a source of celebration for Lady Nyx and myself. We gladly filled our goblets and were less than surprised when an interruption came from three horrible mimics!</p>
+
+  <p>Before you ask, mimics do indeed occupy a place upon my list of Twenty-Five Monsters of the Sword Coast, and I was elated at the opportunity to test my mettle against them. I am most proud of the unity of the party and how we handled ourselves against such a threat. Master Scrubjay and Miss Ura took artillery positions in the rear ranks while Lady Nyx and I claimed the vanguard. Even as she was downed before me, our spirits never sagged to the degree of despair that we endured against the manticore but a few days past.</p>
+
+  <p>With one king's concern resolved and the other's glue dissolved, we were rewarded with magical gifts, among them precious hours in the library to learn spells from their vast tome of gnomish wisdom — after we had dissuaded Miss Ura from pinching it. We have also been invited to a celebratory gathering, and I cannot imagine our refusing an opportunity for well-earned revelry. Yet, even as I should be making merry, I cannot shake the memory of a brief exchange with the king. He knew by name the dragon that has been terrorizing the region: Cryovain.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 11 ===== -->
+<article class="post" data-cat="chronicle" id="p11">
+  <div class="dateline">23 Tarsakh, 1492 DR — Gnomengarde</div>
+  <h2>Hazy Hedonism</h2>
+  <div class="postmeta">Goodberry brandy, lackluster enchantments, and the scholar Dagthorp<span class="tag">Chronicle</span></div>
+
+  <p>The succeeding days, heavy with a hazy hedonism alongside our gnomish merrymakers, were uncommonly productive. Lady Nyx and I seized upon their brewing apparatus, mastering it to concoct a Goodberry brandy. At the same time, Master Scrubjay provoked a following and was lavished with a curious array of lackluster enchantments. Miss Ura scouted the craggy hills, seeking the dragon's den, while from the scholar Dagthorp we learned that Cryovain nests at Icespire Peak, transmutes his foes to ice only to shatter them in cruel mirth, and so potent is his frostful command that he may chill the very thoughts within the mind. At last our hosts slapped their knees and uttered, "Welp, we shall not keep thee," and we sensed it was time to depart.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 12 ===== -->
+<article class="post" data-cat="chronicle" id="p12">
+  <div class="dateline">24 Tarsakh, 1492 DR — Neverwinter Woods</div>
+  <h2>In the Meanwhile, Phandalin</h2>
+  <div class="postmeta">A wounded owl, a ride by moonlight, and a shape in the brush<span class="tag">Chronicle</span></div>
+
+  <p>In the meanwhile, tragedy had beset our cherished Phandalin when the white wyrm himself had visited and left in his wake blood, ruin, and icy priestess-sicles. Moved as we were to avenge this scourge, we ultimately conceded we were not ready for this fight and appealed to the townmaster for new enterprises by which we might enrich and prepare ourselves. While we weighed the relative merits of these opportunities, my beloved Xanthrazir returned from his recent expedition bearing a message that directed us to the logging camp, and we set forth.</p>
+
+  <p>Our first night in Neverwinter Woods, a disquieting wheeze drew the attention of Lady Nyx and myself. We tracked it to a clearing where a colossal owl, grievously wounded, lay. Lady Nyx healed and befriended the beast — perhaps out of jealousy toward Xanthrazir — and it carried her on a ride through the night sky. I could see the joy in her moonlit face turn to terror as she, from lofty heights, spied a tentacled feline stalking through the brush toward our slumbering comrades. I recognized it immediately as number four on my list of Twenty-Five Monsters of the Sword Coast — a displacer beast!</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 13 ===== -->
+<article class="post" data-cat="chronicle" id="p13">
+  <div class="dateline">24 Tarsakh, 1492 DR — Neverwinter Woods, the same night</div>
+  <h2>The Thunderous Peal</h2>
+  <div class="postmeta">"Oh hey, Vrondor."<span class="tag">Chronicle</span></div>
+
+  <p>A thunderous peal split the night a moment after Lady Nyx, atop her feathered mount, dove into the clearing where we had made camp. Fearing the worst, I sprinted with as much haste as a dwarf laden by scale armor and warhammer could muster. Shoving aside grazing branches and leaping fallen logs, I could hear the cries of my friends and the hiss of the great beast in the distance. My mind raced even swifter than my feet. I imagined them in a bloodied heap, the monstrous panther pacing astride their lifeless corpses. If only I were faster. If only I had stayed behind to keep guard. Now I'll be alone again. I burst into the clearing to spy Lady Nyx, staff shimmering with arcane energy, crack the monster's skull open and drag Master Scrubjay to safety — as he flashed an obscene gesture toward his dying foe. Miss Ura leapt from her hiding spot, unscathed, and turned to me. "Oh hey, Vrondor."</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 14 ===== -->
+<article class="post" data-cat="chronicle" id="p14">
+  <div class="dateline">25 Tarsakh, 1492 DR — The lumber camp</div>
+  <h2>The Displacer Kitten and the Boars of the Pumpkin Field</h2>
+  <div class="postmeta">"Those are not boars."<span class="tag">Chronicle</span></div>
+
+  <p>Despite my tardiness, and the resulting missed opportunity to vanquish the displacer beast and check off number four on my list of Twenty-Five Monsters of the Sword Coast, I was nevertheless able to salvage some benefit from the encounter by skinning the fiendish feline and filing its pelt away for an opportunity to enchant it into a magical robe. Miss Ura also found treasure in the form of a displacer kitten, to whom she elected to play newfound stepmother.</p>
+
+  <p>Not long after we continued our journey we found our trail blocked by a concerning but not outright hostile boar. Lady Nyx, aboard her giant owl Bucky, followed the boar to a mansion overrun with pumpkin vines and teeming with a swarm of the tusked fellows. Bucky, granted the gift of speech by Lady Nyx, stated with some authority, "Those are not boars." The two elected to return to the party and my mind began calculating the implications of the owl's statement. Were they a gang of druids all wildshaped as boars? A clan of wereboars hidden deep in the forest? Perhaps they were once humans cursed, with or without cause, by some sorceress? The truth would have to wait, as we arrived at the lumber camp to find it hauntingly empty.</p>
+
+  <p>We quickly surveyed the area, Miss Ura with her keen senses and I borrowing Xanthrazir's eyes and ears as he darted among the structures. We discovered scratch marks suggesting subterranean subterfuge and thus avoided the sandy beach as we approached the lone building. Our suspicions were confirmed as we were suddenly quite surrounded by ambushing ankhegs. Miss Ura took to the rooftops to rain arrows from above and Lady Nyx followed her lead, taking to the air atop Bucky. We soon found that these foul creatures could spit streams of acid even at range. Nyx flipped one to its back and Master Scrubjay let loose a barrage of eldritch violence into its soft underbelly. Despite our multiple injuries, including my own armor pocked and possibly ruined by acid, we seized a victory.</p>
+
+  <p>Townmaster Harbin's brother, Toben, was hiding in a supply closet and seemed entirely unimpressed by our delivery of his salvation, even muttering "dwarf" under his breath — somehow imagining mention of my noble race a disparagement. We shall deal with him next.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 15 ===== -->
+<article class="post" data-cat="chronicle" id="p15">
+  <div class="dateline">26 Tarsakh, 1492 DR — Falconer's Lodge</div>
+  <h2>Harvesting Ankhegs, Negotiating with Falconer</h2>
+  <div class="postmeta">A calming embrace, soothing whisper, gentle kiss, earnest probing question<span class="tag">Chronicle</span></div>
+
+  <p>Resolving our last lingering affairs in the logging camp consisted chiefly of two activities. Firstly, we harvested the ankheg husks for any materials of potential utility, including carving off their armor-like carapaces and draining their acid ducts. Secondly, Master Scrubjay interrogated the sole survivor, Toben, in his uniquely disarming style — a calming embrace, soothing whisper, gentle kiss, and earnest yet probing question. The exchange yielded valuable information that the proprietor of the nearby Falconers Lodge may provide knowledge of a footpath to the overgrown mansion we could only locate from the sky.</p>
+
+  <p>Falconers Lodge was an entire walled compound, and Falconer a bear of a man who fancied himself a master hunter yet feared the orcs who had come to occupy the nearby manse. Following a provocative bargaining involving many a double entendre, again initiated by Master Scrubjay, he promised a pair of Elvish boots should we rid him of their presence. We were also granted free residence and access to the grounds for the night. While the others slept, I stole away to the dance hall, hammer in hand, to practice my glissade, pirouette, and jeté.</p>
+
+  <p>By sunrise we arrived upon the manse at last and discovered our every effort to engage the boars gorging themselves endlessly on a field of regenerating pumpkins failed utterly. After exhaustive attempts to converse, we surrendered and instead entered the building. Miss Ura found the vines to the second floor easy enough to climb, but, after describing their texture as "fleshy," the rest of us opted to be hoisted to the balcony by Bucky, Lady Nyx's strigiformic companion. Once inside, we carefully avoided a hive of a dozen stirges to venture further down the hallway — stopping just outside the master bedroom, where we eavesdropped upon a gang of eight orcs plotting to kill Falconer. They would shortly be in for a surprise.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 16 ===== -->
+<article class="post" data-cat="chronicle" id="p16">
+  <div class="dateline">27 Tarsakh, 1492 DR — The manse</div>
+  <h2>"Lat Ayh Zut Agh Stuzor!"</h2>
+  <div class="postmeta">Vrondor in the doorway, and a lesson in interpretation<span class="tag">Chronicle</span></div>
+
+  <p>Like a tightly-wound music box bursting to song upon the throw of a switch, I kicked open the door and shouted to the orcs, "Lat ayh zut agh stuzor!" — a phrase Miss Ura assured me was suitably insulting. They snarled and charged me predictably. Thereupon we executed the second phase of our strategy: I would obstruct the doorway to defend my compatriots as they hurled all manner of violence over my head.</p>
+
+  <p>Lady Nyx called down the might of the moon in a focused beam that she swept across the room, vaporizing the enemy one at a time, while gesticulating wildly toward her genitalia. Master Scrubjay followed, blasting any orc unfortunate enough to survive the lunar barrage and motioning in kind toward his own codpiece. This mimicry flummoxed Lady Nyx, who interpreted it as more imitation than homage. Miss Ura played her part, darting about the doorwell firing deadly shot after shot with her bow. Meanwhile, I danced in place, spinning aside bloodied battle-axes, dipping under piercing javelins, and reveling in the knowledge that the final image burned upon the brains of these vile creatures before going to their graves — whose ancestors have warred against mine for centuries — would be that of a gyrating dwarf.</p>
+
+  <p>The brawl all but ended, our side without a scratch, the last orc absconded with a prisoner down a hole in the floor. I bounded after, leaving Miss Ura to loot the battlefield and Lady Nyx and Master Scrubjay to debate the provenance of pubic pantomime. I've found that druids have a peculiar sense of ownership regarding the elements, employing references to "my moonbeam" where others might say "a moonbeam," perhaps reflecting their symbiotic relationship with nature. Regardless, I was soon down the hole and around the bend before the others noted my absence.</p>
+
+  <p>I spied an orcish priest conducting some profane ritual and charged in to interrupt. From a purely probabilistic perspective, this course of action was correct. It's seldom wise to allow an evil priest to complete their incantation. In this particular instance, I found myself surrounded by seventeen angry twig soldiers in addition to the divinely-empowered cleric. The rest of the party soon attempted to join me but were waylaid by vine blights. The grisly priest struck me with lightning (perhaps he'd say "his lightning") and I barely survived, able to absorb the electricity into my axe of shadow. My last thoughts as the twigs bashed me to unconsciousness were that channeling elemental damage such as flame through my conjured blade was a topic worthy of further research.</p>
+
+  <p>When I woke at the hands of Lady Nyx's healing word, a naked orc was pummeling the priest in the face. His reckless aggression turned the tide, soon followed by Nyx's thunderous waves and Ura's arrows from her perch above. Master Scrubjay, entangled by vines, resorted to drawing his dagger for the first time in my memory. Soon all was quiet save my exhausted panting and the satisfied grunts of the bare barbarian. I stewed in the psychological brew that I owed my salvation to this foul orc before me. Did we simply share a mutual foe, or was he something more?</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 17 ===== -->
+<article class="post" data-cat="chronicle" id="p17">
+  <div class="dateline">28 Tarsakh, 1492 DR — The manse</div>
+  <h2>Korruk of the Ember</h2>
+  <div class="postmeta">An axe returned, and a twisted tree put to the torch<span class="tag">Chronicle</span></div>
+
+  <p>Motes of dust silently eddied as a tense moment with the towering orc — my mind flooded with visions of his people slaughtering my own, and the opposite — was broken when the nude brute returned my axe with a grunt of thanks. His manner was crude and his speech unrefined, but in his way he nevertheless possessed a smouldering ember of heroism deep within, perhaps enough to kindle the fires of friendship. He sought pants as we discussed possibilities of alliance. Upon his return he revealed his name was Korruk, and he shared his tale of woe and betrayal at the hands of his orc brethren.</p>
+
+  <p>Satisfied with his temperament — while keeping in mind that one can never truly trust an orc; their urges are too base and their loyalties too shifting a foundation — we shook hands and took to exploring the manse. Master Scrubjay, in his way, opted instead for a fraternal collision of torsos to capture his sentiment. The house yielded many secrets, and those secrets produced a great many items of fantastic power, among them a staff with the voice of birds, a rod rendered immovable at the press of a button, and a cloak that farmed the very aura itself.</p>
+
+  <p>A secret door led to an accidental battle with the stirges we had managed to elude earlier, our loud companion now complicating ventures requiring stealth or subtlety. Presently we found ourselves staring at the twisted tree at the center of the courtyard. Its foul emanation of dread and ruin was palpable, and even Lady Nyx, typically adverse to taking up arms against nature, consented to its destruction. So hollowed with death was it that a tiny spark set it ablaze, and soon the entire manse was engulfed in flame — even the library of Elven literature that Korruk confessed the orcs had taken for bog roll. If fate might have walked a parallel path, perhaps the heap of burning timber before us could have been dutifully reclaimed and renovated into a base of operations for the party, but such dreams quite literally were up in smoke before us, even as the remaining boars fled to the hills. We stood in silence until certain the heat would spare the surrounding forest, then returned to Falconer's Lodge.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 18 ===== -->
+<article class="post" data-cat="chronicle" id="p18">
+  <div class="dateline">28 Tarsakh, 1492 DR — The road to Falconer's Lodge</div>
+  <h2>They Smell Like You</h2>
+  <div class="postmeta">A lightning boar, an immovable rod, and a pleasant scent of bacon<span class="tag">Chronicle</span></div>
+
+  <p>We trudged late into the night, quite exhausted and stumbling over roots and vines, up the overgrown trail to Falconer's Lodge. Lady Nyx soared in lazy circles above, astride her avian steed, when she spied a company of humanoid shapes pushing through the brush toward the lodge. They were to arrive simultaneous to us and were led by something whose monstrous girth broke branches and uprooted saplings as it marched. So diminished were we that serious debate occurred as to whether our course was to fly to the rescue or, as we were presently undetected, turn and run and save our own souls. The discussion labored long enough to give Korruk a chance to speak with a passing doe to better ascertain the nature of the threat. "They smell like you," was enough to know that the orcish threat we faced at the manse was far from vanquished.</p>
+
+  <p>Once resolved to fight, we flew into action. Lady Nyx transformed into a majestic war horse and Master Scrubjay leapt upon her. Korruk sprinted ahead while Bucky ferried Miss Ura and me to the battleground. I sounded the alarm and jammed the newly obtained immovable rod into the gate latch. Miss Ura scrambled atop the gatehouse in time to see a terrible boar, crackling with arcs of lightning, emerge from the tree line. She took aim and fired a single arrow tipped with toxic poison, straight and true, into its hide. Looking back, it was this moment that was our only salvation.</p>
+
+  <p>Lady Nyx bounded over the lodge wall and trampled one orc while Korruk took out another. Soon both were overwhelmed. Nyx changed again, this time into a bear, and tore into her foes with tooth and claw. Korruk was surrounded and withstood blow after blow before finally collapsing to his wounds — but, through the indomitable will of the boar spirit that fueled him, pulled himself to his feet and, though still encircled by his snarling former brothers, beckoned the battle resume.</p>
+
+  <p>Meanwhile, the porcine demigod bounded to the roof to confront Ura, who slashed with her shortswords, and I, who leapt upon its back and hacked with my Shadow-Axe. Master Scrubjay, clambering up the staircase until at long last he had a clear shot, erupted with volcanic streams of flame to finally fell the monstrosity. A pleasant scent of bacon drifted through the air as Falconer himself unleashed a volley of arrows to defeat the remaining orcs.</p>
+
+  <p>Somehow, we had survived.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 19 ===== -->
+<article class="post" data-cat="chronicle" id="p19">
+  <div class="dateline">29 Tarsakh, 1492 DR — Phandalin</div>
+  <h2>A Blanket and a Confident Declaration</h2>
+  <div class="postmeta">Eggs, a disguise, and a week of good works<span class="tag">Chronicle</span></div>
+
+  <p>We woke to the sizzle of eggs and sausage, sleeping past the sunrise for the first morn in ages. After collecting our prize in the form of enchanted footwear, we bid farewell to Falconer and began our return hike to Phandalin. Scant yards from the village outskirts, we calculated our new friend might not be so readily welcomed by a town recently ravaged by orcs as he was by an open-minded adventuring party such as ourselves. Fashioning a cunning disguise of a threadbare blanket, along with Master Scrubjay's confident declaration that our friend was indeed no orc, we agreed we were in the clear.</p>
+
+  <p>Despite our confession that his brother stood the sole survivor of the marauded logging camp, the townmaster paid us twice for our delivery of goods: once in the promised gold, and once in a bundle of new quests for us to consider. Over their contemplation, we stole a moment to better endear ourselves to the townsfolk of our adopted home. Miss Ura cavorted amongst the kids and cats. Lady Nyx fashioned fine art and distributed artisanal self-care products. I rolled up my sleeves and aided in reconstruction projects from Cryovain's last raid. Meanwhile, Korruk spent his time in close council with local swine in an exercise of mutual self-actualization.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 20 ===== -->
+<article class="post" data-cat="chronicle" id="p20">
+  <div class="dateline">2 Mirtul, 1492 DR — The High Road</div>
+  <h2>The Dragon Burrows</h2>
+  <div class="postmeta">A centaur named Zanth, a conversation partly overheard, and FML<span class="tag">Chronicle</span></div>
+
+  <p>After a few days of social activity, we elected to pursue a powerful artifact to aid our dragon-slaying ambitions, said to be buried with a long-dead hero, and once again embarked on an expedition — on this occasion up the High Road to a zone known as the Dragon Burrows. Though wary of strangers, we chanced to meet a friendly centaur named Zanth, who warned us of dangerous witchlights causing shipwrecks and other misfortunes. My mind wandered to will-o'-wisps, those malevolent fairy lanterns known to draw unsuspecting travelers to abrupt accidents and feed on their consequent despair. Despite their mysterious aims, there can be no doubt about their deadly nature. We must accordingly step with caution and care. When my mind rejoined the present moment, I had seemingly missed a conversation about parlour games — Lady Nyx begging that she took no offense to Zanth and Scrubjay playing, as long as she was included as well. Miss Ura was supportive but reluctant to entangle herself. Perhaps the game has complex rules. I shall inquire later.</p>
+
+  <figure class="plate">
+    <img src="bobbicrushcentuar.jpg" alt="Lady Nyx, her red hair streaming, smiling up at Zanth the centaur on the road to the Dragon Burrows.">
+    <figcaption>Zanth the centaur, who warned us of the witchlights. Lady Nyx insists the game is not what it looks like. I have not asked what it is.</figcaption>
+  </figure>
+
+  <p>We elected to camp for the night that we might be fresh should the barrows prove dangerous. We entered at dawn, greeted immediately by a swarm of will-o'-wisps. FML.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 21 ===== -->
+<article class="post" data-cat="chronicle" id="p21">
+  <div class="dateline">3 Mirtul, 1492 DR — The Dragon Burrows</div>
+  <h2>The Ghost of Daresta Selventer</h2>
+  <div class="postmeta">An axe unwillingly grounded, and a bargain made<span class="tag">Chronicle</span></div>
+
+  <p>The penetrating melancholy of the will-o'-wisps urged a reevaluation of our strategic posture, and we hastened a retreat to the surface, where the atmosphere of the barrows was not the cheery daylight of moments before but an unexpected gloom of dense fog. A spectral figure emerged from the mist, identifying herself as the ghost of Daresta Selventer, and bid me drop my weapon. My axe clattered to the ground in unwilling compliance. Of the party, she demanded the dragonslaying blade we sought be retrieved and rendered unto her. Master Scrubjay delicately negotiated a promise to surrender the sword once the dragon Cryovain had been slain, which seemed to satisfy the spirit.</p>
+
+  <p>One menace abated, if only temporarily, we again descended into the barrows to face another — this time prepared for the peril we knew lay in wait. The conspiring wisps had similarly shifted their tactics in response, and traded direct confrontation for trickery and treachery, leading Korruk into a spiked pit. We slowed our pace and stepped with care, surveying the crypts in search of the sword. Instead we found the sacred remains of the heroes who had once vanquished the green dragon, buried along with relics which I demanded my friends leave untouched out of most sincere reverence. During our archaeology we were harried by the wisps until Miss Ura ascertained their vulnerabilities and dealt them a series of exceptionally severe blows from her enchanted dagger.</p>
+
+  <p>Presently we discovered the chamber housing the terrible skull of Azdraka, and, laid across its gaping jaw, the very sword that felled him. No sooner had Korruk grasped it than he was buffeted by violent invisible winds demanding its return. Master Scrubjay and I hurled arcane attacks at the unseen foe while Lady Nyx battered the foul air with her staff until the winds dispersed — but not before it struck Korruk to the floor. Confident that we had nothing left to fear below the surface, and quite concerned that fresh discord may greet us above, we rested and healed.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 22 ===== -->
+<article class="post" data-cat="chronicle" id="p22">
+  <div class="dateline">4 Mirtul, 1492 DR — The Dragon Burrows</div>
+  <h2>Seven Days</h2>
+  <div class="postmeta">"Nothing can stop her from taking our lives."<span class="tag">Chronicle</span></div>
+
+  <p>The ghost had indeed lingered for our return and snarled immediately to relinquish the longsword. Again Scrubjay parlayed, and compelled her to abide by her earlier vow. She gave us seven days to slay Cryovain and return the sword, or, in her own ghastly words, "Nothing can stop her from taking our lives."</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 23 ===== -->
+<article class="post" data-cat="chronicle" id="p23">
+  <div class="dateline">4 Mirtul, 1492 DR — Phandalin</div>
+  <h2>The Drums</h2>
+  <div class="postmeta">"Now was the time to be a hero."<span class="tag">Chronicle</span></div>
+
+  <p>In great haste we bore south down the High Road, formulating our plan to defeat Cryovain along the way. All agreed that additional supplies were necessary, and so we revisited the windmill whereupon our tasks on behalf of the townmaster met their beginning. Alas, no healing drafts awaited us, for the healer herself lay dead, murdered by orcs. We buried her with suitable solemnity before proceeding to Phandalin. The scene in our beloved village was unmitigated chaos. Smoke rose from thatch roofs, the smell of blood littered the air, and the streets were burdened with the cries of the scrambling innocent beset by a horde of orcish marauders. I heard drums in the distance.</p>
+
+  <p>Now was the time to be a hero.</p>
+
+  <p>For long years, tucked away in the corner of my uncle's tavern, I would lose myself in dusty tomes telling heroic tales of Cormanthyr and Myth Drannor. Awkward and bookish in my youth, the impossible grace of the Elves became an inspiration to me even as it reminded me of what I lacked. The night my uncle caught me reading and — grunting only the word "lies" — tossed my book into the tavern hearth, I was outraged, but composed myself to channel the delicate tranquility of the Elvish legends from my stories.</p>
+
+  <p>The drums were louder now. Three javelins raced through the air to find purchase in Bucky, and Lady Nyx erupted with a rage that startled even Korruk.</p>
+
+  <p>In a single flash, I witnessed that myth of Elvish elegance unravel before me to expose the true savagery of nature. In Lady Nyx's tears I saw the fury of the hurricane battering the coastline. In her scream, I heard the thunderous eruption of the volcano. In her outstretched fingers, the claws of the mother bear tearing apart a rabbit to feed her cubs. Nature may have moments of silent peace — snow falling on a frozen lake — but here was one of terrible power. In an explosion of thorns, three orcs died instantly and many more were carved in bleeding gashes.</p>
+
+  <p>The drums threatened to overwhelm me. For how long had I measured myself against an impossible meter? I thought of my book, burning in the tavern hearth, page by page consumed to ash. Lies, my uncle said, as he threw back an ale and joined a dance. The drums! What pounding is so potent it drowns an intellect that can command the arcane? I tried to slow my breathing and focus. This power that would rival my mind was... my heart. The drums beat from within! Disabused at last of any illusions of inhibition, my feet were swept along with the rhythm and I surrendered to rapturous dance.</p>
+
+  <p>All around me, my friends joined the fray. Master Scrubjay's cloud of whirling blades swept through the injured orcs, tearing them apart. Miss Ura gutted a combatant from crotch to sternum in a single thrust. Korruk harnessed the power of the owl, in homage to Bucky, to bash a foe deep into the patch of Lady Nyx's briars. At last the final orc breathing dropped to his knees and threw down his sword in disgusted surrender. We interrogated him to gain insight of a direct route to Cryovain's lair — an unworthy trade for the lives lost today.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 24 ===== -->
+<article class="post" data-cat="chronicle" id="p24">
+  <div class="dateline">4 Mirtul, 1492 DR — Phandalin, that evening</div>
+  <h2>A Funny Way of Saying Thank You</h2>
+  <div class="postmeta">Halia Thornton, a stolen book of accounts, and six days remaining<span class="tag">Chronicle</span></div>
+
+  <p>As a beardless youth in Mirabar I toured its legendary forges and discovered the steelsmiths, each one a poet of metallurgy, nonetheless filled crates to bursting with cracked hammers, split handles, and chipped axe blades. In truth they failed no less often than even their greenest apprentices, yet their repute was earned by a courage to attempt challenges that no others would dare. I endeavor to commit this fact to memory as I undertake the profession of adventurer. Because the work is arduous, there will be mistakes — grave mistakes — but each is a reminder of why we persevere. In the aftermath of purging Phandalin of the most recent menace, we faced stern criticism from Halia Thornton of the Miner's Guild, berating us for those we could not save.</p>
+
+  <p>Lady Nyx crumbled in tears as I assuaged the bystanders. Oratory not being my sharpest tool, it did little to improve our standing. Truth be told, I barely managed to bite my tongue and resist telling Miss Thornton, "Funny way of saying thank you." The crowd was turning against us and especially Korruk, whom they could little distinguish from their assailants. As the mob brought out manacles for both he and Mogruk, the lone orc surviving the onslaught, a moment of confusion was seized and he broke for the hills.</p>
+
+  <p>The following hours split our ranks as we aided the town by any means we could provide. I helped mend the gate that Thornton insisted had failed due to dry rot and found it was not so. Miss Ura parlayed with new faces in town, a group of would-be adventurers of questionable ethics, and ferreted out their intention to loot the dragon's lair. We reconvened in our room above the tavern to share intelligence. Master Scrubjay held an inconsolable Lady Nyx until the two fell asleep entwined, as Miss Ura and I left to investigate a sudden disturbance.</p>
+
+  <p>The pretenders had departed under cover of darkness and absconded with the personal property — a voluminous ledger of his own — of Mogruk. The orc was beside himself in grief and committed his every resource to aid in its return.</p>
+
+  <p>Six days remain to defeat Cryovain until the spirit of the Dragon Barrows comes to claim our souls.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 25 ===== -->
+<article class="post" data-cat="chronicle" id="p25">
+  <div class="dateline">5 Mirtul, 1492 DR — The slopes of Icespire Peak</div>
+  <h2>Six Marks, Then Five</h2>
+  <div class="postmeta">Mules, mules, and an agreement written in ink<span class="tag">Chronicle</span></div>
+
+  <p>By morning, Halia Thornton had made arrangements for our departure. Two fresh mules laden with foodstuffs and winter gear shuffled outside the gate, and she was clear that our presence within Phandalin would no longer be tolerated. We offered no resistance, confident that we would be received as heroes should our campaign against Cryovain meet a successful end. Miss Ura noted six marks scrawled into the town walls as we trudged off, with Mogruk as our guide, for Icespire Peak.</p>
+
+  <p>The sun was low as we began to climb, and by dark we were forced to make camp in the side of the mountain. When we woke, Ura again noted marks in the rock — this time numbering five — and their meaning became woefully clear: a countdown. Our pace quickened, at least until I made the blunder of remarking that white dragons were ambush predators, after which every icy boulder cast a dragonlike shadow and our progress slowed to a crawl.</p>
+
+  <p>Soon Mogruk sniffed the air and dashed ahead, having caught the scent of the mercenary band we now knew were named the Stone Cold Reavers. I am embarrassed to confess that not once before acquiring this knowledge had I thought to entitle our own group, and certainly not so brazenly. How is one to strike an accord with a band of self-identified reavers? At any rate, the aforementioned band attempted to intimidate us when suddenly Mogruk charged and was instantly slain. After an uneasy stillness where each side expected the other to pounce, cooler heads prevailed, and shortly we agreed to write up a contract specifying terms and shares of any plunder. We camped that night adjacent to, but still wary of, our tenuous allies.</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 26 ===== -->
+<article class="post" data-cat="chronicle" id="p26">
+  <div class="dateline">6 Mirtul, 1492 DR — Icespire Hold</div>
+  <h2>Red Mist over Icespire</h2>
+  <div class="postmeta">A raging, flying orc, and the end of Cryovain's reign<span class="tag">Chronicle</span></div>
+
+  <p>Any lingering suspicion was not misplaced, as they forewent the morning strategy session to bolt up the remaining elevation to the dragon's lair ahead of us. Soon a shrieking Cryovain himself took to the sky and circled our camp. I found myself barking orders and my friends, to their credit, kept calm and played their parts. Lady Nyx beckoned forth hawk and eagle to aid us. The monstrous claws of the wyrm tore through Nyx's avian allies like paper, nevertheless buying us valuable seconds. Miss Ura tossed the dragon-slayer sword to Korruk as Master Scrubjay gave him the power of flight and I gave him the power of speed, and Cryovain found himself face to face with a raging, flying orc.</p>
+
+  <p>Korruk hacked mercilessly, each blow fueled with vengeance for his stolen home, while the rest of us supported from the ground with arrows or spells. I reached inside the dragon's mind and squeezed, trying to force an error, when suddenly I felt a snap like a branch breaking and saw Cryovain's head burst into red mist. He fell at our feet, the white dragon's reign ended.</p>
+
+  <p>We searched Icespire Hold and found the reavers stone cold indeed, turned to ice by dragon's breath, along with correspondence confirming corruption of Halia Thornton. Concerning the dragon having a hoard, the reavers were not mistaken. We took all we could carry and began a cold trek back to Phandalin, heroes.</p>
+
+  <figure class="plate">
+    <img src="dragonbattletriumph.png" alt="The Company triumphant on the snowbound rocks of Icespire Peak: Korruk with his lute, Ura with her blades, Lady Nyx with her sword, Scrubjay raising a staff, and Vrondor with his tankard, while the white dragon Cryovain looms behind them amid falling snow.">
+    <figcaption>The Company on the rocks of Icespire, Cryovain above them — the day the white dragon's reign ended.</figcaption>
+  </figure>
+
+  <p class="sig">— V.</p>
+</article>
+
+<!-- ===== 27 ===== -->
+<article class="post" data-cat="epilogue" id="p27">
+  <div class="dateline">15 Kythorn, 1492 DR — Phandalin</div>
+  <h2>Three Moons Later</h2>
+  <div class="postmeta">Pumpkins, an orphanage, a shadow government, and a bar called New Yeasty's<span class="tag">After</span></div>
+
+  <p>I can scarce believe that three moons have passed since the felling of Cryovain. A multitude of events transpired in the days following, and I shall do my best to recall and recount them each.</p>
+
+  <p>Firstly, as the rest of us began our descent to Phandalin, Korruk lingered silently. We queried his purpose and, with some emotion, he stated his aim had ever been to liberate his home and, having done that, he intended to stay behind. We embraced and all insisted this was no permanent goodbye. Indeed, I've visited recently and he's been joined by others. The lot have made modest repairs to the dilapidated keep and fashioned a greenhouse in which they've managed to grow pumpkins. I may forever remain wary of orcs, but likewise will I forever count Korruk a friend.</p>
+
+  <p>Ura courted Laneen the armorer and the two have transformed the windmill into an orphanage to raise the children of Phandalin who lost parents to Cryovain. Meanwhile she supported Thornton to supplant Harbin as townmaster, only to leverage the journals taken from the reavers to blackmail Thornton into ruling with decency. Her days are split between bouncing kids on the back of her displacer beast and running a shadow government, and I honestly can't tell which of her two lives is front for the other.</p>
+
+  <p>Scrubjay took flight upon Bucky to return the sword to the Dragon Barrows and fulfill his promise to the guardian spirit. He was gone well beyond the deadline, and when Bucky came back alone we all feared the worst. Weeks later he strolled into town, well-groomed and dressed in finery more suited to his station. His eyes were clear, and he said the days of solitary reflection were long overdue. Staring into the jaws of a dragon, unsure whether to wish for life or death, awoke a desire for rebirth that required his immediate and undivided attention. Also something about a horse ride on a beach that made Roberta quite jealous.</p>
+
+  <p>After an extended period of post-victory revelry, multiple attempts to capture her response to our adventure in various forms — including woodcut, spoken word, and fiber arts — followed by approximately six days of settling down to "live the quiet life," Roberta ultimately decided to keep adventuring. She and Scrubjay are headed north, where rumors say a blue dragon threatens a settlement of halflings. I asked if they had renewed their relationship and Roberta said, "You never know!" while Scrubjay said, "But probably not." Still, I believe I caught them holding hands as they passed through the Phandalin gates.</p>
+
+  <p>As for me, I've used my share of the plunder to build a tavern in the middle of Phandalin. It's architected in the Mirabar style, with a hearth and a stage and a small library I've populated with books of heroes from Elvish and Dwarvish lore. I've hung my warhammer over the bar as a reminder of what we accomplished and of what I am capable should the times call for it again. Phandalin knows they are protected. In time my reputation will fade and most will know me only as the benevolent proprietor of a bar with the curious slogan: "Dragon-slayers drink for free at New Yeasty's."</p>
+
+  <p class="sig">— V.</p>
+</article>
+
+</main>
+
+<aside>
+
+  <div class="panel">
+    <h3>Companion Documents</h3>
+    <ul class="doclinks">
+      <li>
+        <a href="tuskmaxxer-ledger.html">The Tuskmaxxer Ledger, Volume III &mdash; v2</a>
+        <span>The grading of the Company in the hand of Mogruk Tuskmaw, recovered from the road below Icespire.</span>
+      </li>
+      <li>
+        <a href="HowToKillADragon.pdf">How to Kill a Dragon</a>
+        <span>Strategic notes on the white wyrm's strengths, our counters, and the three battle plans.</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h3>The Company</h3>
+    <ul class="roster">
+
+      <li>
+        <a class="portrait-link" href="vrondor.jpg" target="_blank" rel="noopener" title="Open the full portrait of Vrondor">
+          <img class="portrait" src="vrondor.jpg" alt="Portrait of Vrondor Grumbledrum — dwarf wizard in scale armor with a warhammer">
+        </a>
+        <span class="who">
+          <b><a href="vrondor.jpg" target="_blank" rel="noopener" title="Open the full portrait of Vrondor">Vrondor Grumbledrum</a></b>
+          <span class="epithet">Dwarf &middot; Chronicler</span>
+          <span class="desc">Bartender, wizard. Keeper of the list.</span>
+        </span>
+      </li>
+
+      <li>
+        <a class="portrait-link" href="RobertaNyx.png" target="_blank" rel="noopener" title="Open the full portrait of Lady Nyx">
+          <img class="portrait" src="RobertaNyx.png" alt="Portrait of Lady Nyx — roberta, druid, red hair streaming">
+        </a>
+        <span class="who">
+          <b><a href="RobertaNyx.png" target="_blank" rel="noopener" title="Open the full portrait of Lady Nyx">Lady Nyx &ldquo;Bobby&rdquo; Roberta</a></b>
+          <span class="epithet">Human &middot; Druid</span>
+          <span class="desc">Rider of Bucky, the giant owl. Refuses to hurt a beast. Usually.</span>
+        </span>
+      </li>
+
+      <li>
+        <a class="portrait-link" href="Scrubjay.jpg" target="_blank" rel="noopener" title="Open the full portrait of Master Scrubjay">
+          <img class="portrait" src="Scrubjay.jpg" alt="Portrait of Scrubjay — tiefling warlock in finery, horned and composed">
+        </a>
+        <span class="who">
+          <b><a href="Scrubjay.jpg" target="_blank" rel="noopener" title="Open the full portrait of Master Scrubjay">Master Scrubjay</a></b>
+          <span class="epithet">Tiefling &middot; Warlock</span>
+          <span class="desc">Chief negotiator, reluctant dagger-wielder. Long carried a torch.</span>
+        </span>
+      </li>
+
+      <li>
+        <a class="portrait-link" href="MsUra.png" target="_blank" rel="noopener" title="Open the full portrait of Miss Ura">
+          <img class="portrait" src="MsUra.png" alt="Portrait of Ura — tabaxi rogue with green cat eyes, hooded and quiet">
+        </a>
+        <span class="who">
+          <b><a href="MsUra.png" target="_blank" rel="noopener" title="Open the full portrait of Miss Ura">Miss Ura</a></b>
+          <span class="epithet">Tabaxi &middot; Rogue</span>
+          <span class="desc">Scout, archer, later a stepmother. Always knows the exits.</span>
+        </span>
+      </li>
+
+      <li>
+        <a class="portrait-link" href="korruk.jpg" target="_blank" rel="noopener" title="Open the full portrait of Korruk">
+          <img class="portrait" src="korruk.jpg" alt="Portrait of Korruk — orc barbarian, broad-shouldered and bare-armed">
+        </a>
+        <span class="who">
+          <b><a href="korruk.jpg" target="_blank" rel="noopener" title="Open the full portrait of Korruk">Korruk</a></b>
+          <span class="epithet">Orc &middot; Barbarian</span>
+          <span class="desc">Joined at the manse, 28 Tarsakh. Sparer of a doe, eater of pumpkins.</span>
+        </span>
+      </li>
+
+    </ul>
+    <p class="roster-hint">Click a name or portrait to open the full image in a new tab.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Twenty-Five Monsters of the Sword Coast</h3>
+    <ul class="monsters">
+      <li><span class="num">4</span><span>Displacer Beast <span class="check">&#10003;</span> <span class="pending">— slain by Lady Nyx; I arrived late. Pelt kept.</span></span></li>
+      <li><span class="num">16</span><span>Manticore <span class="check">&#10003;</span> <span class="pending">— windmill, 17 Tarsakh.</span></span></li>
+      <li><span class="num">&mdash;</span><span>Mimics <span class="check">&#10003;</span> <span class="pending">— Gnomengarde wine cellar, three of them.</span></span></li>
+    </ul>
+    <p style="margin-top:.7rem;">The remainder of the list is a private matter between myself and my dignity.</p>
+  </div>
+
+  <div class="panel">
+    <h3>The Countdown</h3>
+    <p>Seven days, given by the ghost of Daresta Selventer, 4 Mirtul.</p>
+    <ul class="countdown">
+      <li><span class="day arith">Seven</span><span>Given at the barrows</span></li>
+      <li><span class="day arith">Six</span><span>Scrawled on the walls of Phandalin</span></li>
+      <li><span class="day arith">Five</span><span>Cut into the rock of Icespire</span></li>
+      <li><span class="day">Four, three, two, one</span><span>Never claimed. Cryovain fell first.</span></li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h3>A Note on the Chronicle</h3>
+    <p>Entries are dated by the calendar of the Dale Reckoning and written on the road, in tavern rooms, and — on one occasion — while being tended for stab wounds. Spelling of goblin names is approximate.</p>
+  </div>
+
+</aside>
+</div>
+
+<footer>
+  <div class="slogan">&ldquo;Dragon-slayers drink for free at New Yeasty's.&rdquo;</div>
+  <div>The New Yeasty Chronicle &middot; Phandalin &middot; 1492 DR</div>
+  <div class="fine">Kept by Vrondor Grumbledrum, son of Mirabar. Entries reproduced as written.</div>
+</footer>
+
+<script>
+  (function () {
+    var chips = document.querySelectorAll('button.chip');
+    var posts = document.querySelectorAll('article.post');
+
+    function apply(filter) {
+      posts.forEach(function (post) {
+        var show = filter === 'all' || post.dataset.cat === filter;
+        post.hidden = !show;
+      });
+      chips.forEach(function (chip) {
+        chip.setAttribute('aria-pressed', chip.dataset.filter === filter ? 'true' : 'false');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () { apply(chip.dataset.filter); });
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tuskmaxxer Ledger — Volume III, Northpeak Campaign</title>
+<style>
+  :root{
+    --hide:#e8d6b0;
+    --hide-2:#dcc596;
+    --ink:#2b1d12;
+    --ink-2:#4a3320;
+    --ink-fade:#6b4d31;
+    --dried-blood:#6a2318;
+    --char:#1c130c;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(900px 500px at 50% 0%, #3a2c1f 0%, #221812 55%, #150f0b 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE","Marker Felt",cursive;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding:2.2rem 1rem 4rem;
+  }
+
+  /* ---------- parchment sheet ---------- */
+  .sheet{
+    position:relative;
+    max-width:960px;
+    margin:0 auto 2.5rem;
+    padding:3.2rem 2.6rem 2.6rem;
+    background:
+      radial-gradient(closest-side at 12% 18%, rgba(120,86,40,.18), transparent 70%),
+      radial-gradient(closest-side at 88% 76%, rgba(110,74,34,.16), transparent 70%),
+      radial-gradient(closest-side at 70% 12%, rgba(94,64,30,.12), transparent 65%),
+      linear-gradient(100deg, var(--hide-2) 0%, var(--hide) 22%, #efdfbc 48%, var(--hide) 74%, var(--hide-2) 100%);
+    background-color:var(--hide);
+    box-shadow:
+      0 0 0 1px rgba(60,36,14,.35),
+      0 18px 40px rgba(0,0,0,.55),
+      inset 0 0 70px rgba(94,62,26,.35),
+      inset 0 0 8px rgba(40,24,10,.5);
+    border-radius:14px 22px 16px 26px / 22px 14px 26px 16px;
+    overflow:hidden;
+  }
+  .sheet::before{
+    content:"";
+    position:absolute;inset:0;
+    pointer-events:none;
+    background:
+      linear-gradient(90deg, rgba(70,44,16,.30) 0%, rgba(70,44,16,0) 4%, rgba(70,44,16,0) 96%, rgba(70,44,16,.30) 100%),
+      linear-gradient(0deg, rgba(70,44,16,.28) 0%, rgba(70,44,16,0) 5%, rgba(70,44,16,0) 95%, rgba(70,44,16,.28) 100%);
+    mix-blend-mode:multiply;
+  }
+  .sheet::after{
+    content:"";
+    position:absolute;inset:0;
+    pointer-events:none;
+    opacity:.16;
+    background-image:
+      repeating-linear-gradient(2deg, rgba(80,52,20,.35) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(92deg, rgba(80,52,20,.22) 0 1px, transparent 1px 11px);
+    mix-blend-mode:multiply;
+  }
+  .sheet > *{position:relative; z-index:2;}
+
+  h1,h2,h3{font-family:inherit; font-weight:700; color:var(--char);}
+
+  h1{
+    font-size:clamp(2rem,6.4vw,3.6rem);
+    line-height:.98;
+    letter-spacing:.02em;
+    margin:0 0 .3rem;
+    text-align:center;
+    transform:rotate(-1.1deg);
+    text-shadow:0 1px 0 rgba(255,248,228,.35), 0 0 1px rgba(30,18,8,.6);
+  }
+  .h1-sub{
+    text-align:center;
+    font-size:clamp(.95rem,2.2vw,1.25rem);
+    color:var(--ink-2);
+    transform:rotate(.5deg);
+    margin-bottom:.4rem;
+  }
+  .epigraph{
+    text-align:center;
+    font-size:clamp(1rem,2.4vw,1.3rem);
+    color:var(--dried-blood);
+    margin:1.3rem 0 2rem;
+    transform:rotate(-.6deg);
+  }
+  .tusk-rule{
+    height:26px;margin:0 0 2rem;display:flex;align-items:center;justify-content:center;gap:.8rem;
+    color:var(--ink-fade);font-size:1.1rem;letter-spacing:.4em;
+  }
+  .tusk-rule span{display:inline-block;transform:rotate(-3deg);}
+  .tusk-rule small{font-family:inherit;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;transform:rotate(1deg);}
+
+  /* ---------- ledger table ---------- */
+  .ledger{width:100%;border-collapse:collapse;margin:0 0 1rem;}
+  .ledger th{
+    text-align:left;
+    font-size:.78rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-fade);
+    border-bottom:2px solid rgba(58,36,16,.55);
+    padding:.4rem .55rem .5rem;
+    vertical-align:bottom;
+  }
+  .ledger td{
+    padding:.75rem .55rem;
+    border-bottom:1px dashed rgba(58,36,16,.45);
+    vertical-align:top;
+    font-size:.95rem;
+    line-height:1.45;
+  }
+  .ledger tr:nth-child(odd) td{transform:rotate(.15deg);}
+  .ledger tr:nth-child(even) td{transform:rotate(-.2deg);}
+  .who{white-space:nowrap;}
+  .who b{display:block;font-size:1.08rem;color:var(--char);}
+  .who i{display:block;font-style:normal;font-size:.8rem;color:var(--ink-fade);letter-spacing:.04em;}
+  .score{
+    font-size:1.5rem;
+    color:var(--char);
+    line-height:1;
+    display:inline-block;
+    min-width:3.2rem;
+    transform:rotate(-2deg);
+  }
+  .jaw{font-size:.88rem;}
+  .market{font-size:.86rem;color:var(--ink-2);}
+  .notes{font-size:.9rem;}
+  .flag{color:var(--dried-blood);letter-spacing:.04em;font-weight:700;}
+
+  /* ---------- fire/ink marks ---------- */
+  .blot{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%, rgba(42,26,12,.55), rgba(42,26,12,.0) 70%);
+    filter:blur(1px);pointer-events:none;z-index:3;
+  }
+  .b1{width:90px;height:70px;left:6%;bottom:22%;opacity:.35;}
+  .b2{width:60px;height:50px;right:8%;top:31%;opacity:.28;}
+  .b3{width:140px;height:90px;right:22%;bottom:8%;opacity:.22;}
+
+  /* ---------- map ---------- */
+  section.map{
+    margin:2.4rem 0 2.2rem;
+    padding:1.2rem 1rem 1rem;
+    border:2px solid rgba(58,36,16,.35);
+    border-radius:8px 14px 6px 16px / 12px 8px 16px 10px;
+    background:rgba(120,86,40,.08);
+    transform:rotate(-.4deg);
+  }
+  section.map h2{
+    font-size:clamp(1.1rem,3vw,1.45rem);
+    margin:0 0 .2rem;
+    text-decoration:underline;
+    text-decoration-thickness:2px;
+    text-underline-offset:6px;
+  }
+  section.map .sub{font-size:.85rem;color:var(--ink-fade);margin:0 0 .8rem;}
+  .map-svg{width:100%;height:auto;display:block;}
+  .map-svg text{
+    font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+    fill:#2b1d12;
+  }
+  .map-svg .name{font-size:19px;font-weight:700;}
+  .map-svg .rel{font-size:14px;fill:#6a2318;font-style:italic;}
+  .map-svg .arrow{stroke:#2b1d12;stroke-width:2.1;fill:none;stroke-linecap:round;}
+  .map-svg .arrowthin{stroke:#4a3320;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-dasharray:7 5;}
+
+  /* ---------- observations ---------- */
+  section.obs{
+    margin:2.2rem 0 2rem;
+    padding-left:1.1rem;
+    border-left:4px solid rgba(106,35,24,.55);
+  }
+  section.obs h2{
+    font-size:clamp(1.05rem,2.8vw,1.35rem);
+    margin:0 0 .6rem;
+    color:var(--char);
+    transform:rotate(-.8deg);
+    transform-origin:left;
+  }
+  section.obs p{
+    font-size:clamp(.98rem,2.2vw,1.06rem);
+    margin:0 0 1rem;
+    color:var(--char);
+  }
+  section.obs p:nth-child(3){transform:rotate(.3deg);}
+  section.obs p:nth-child(4){transform:rotate(-.25deg);}
+  section.obs p:nth-child(5){transform:rotate(.2deg);}
+
+  .closing{
+    margin:2.2rem 0 0;
+    font-size:clamp(1rem,2.3vw,1.12rem);
+    color:var(--ink-2);
+  }
+  .sign{
+    margin-top:1.6rem;
+    display:flex;
+    flex-wrap:wrap;
+    gap:1rem 1.4rem;
+    align-items:flex-end;
+    justify-content:space-between;
+  }
+  .sign .name{
+    font-size:clamp(1.25rem,3.4vw,1.7rem);
+    color:var(--char);
+    transform:rotate(-1.6deg);
+    line-height:1.15;
+  }
+  .sign .name small{display:block;font-size:.72rem;letter-spacing:.14em;color:var(--ink-fade);transform:rotate(1deg);}
+  .sign .grade{
+    font-size:.9rem;
+    color:var(--ink-2);
+    border:2px solid rgba(58,36,16,.45);
+    border-radius:10px 14px 9px 15px / 14px 9px 15px 10px;
+    padding:.5rem .85rem;
+    transform:rotate(1.2deg);
+    background:rgba(120,86,40,.10);
+  }
+  .grade b{color:var(--dried-blood);}
+
+  /* wax smear */
+  .wax{
+    position:absolute;
+    right:2.2rem;
+    bottom:1.8rem;
+    width:86px;height:86px;
+    border-radius:50% 46% 52% 48% / 48% 52% 46% 54%;
+    background:
+      radial-gradient(circle at 36% 32%, #b23a26 0%, #8e2417 40%, #651509 82%, #4a0f06 100%);
+    box-shadow:inset 0 0 14px rgba(0,0,0,.5), 0 2px 3px rgba(40,20,8,.45);
+    transform:rotate(14deg) scale(.92);
+    opacity:.92;
+    z-index:4;
+  }
+  .wax::after{
+    content:"";
+    position:absolute;inset:16px;
+    border-radius:50%;
+    border:2px dashed rgba(40,12,6,.55);
+  }
+
+  footer.colophon{
+    max-width:960px;
+    margin:0 auto;
+    text-align:center;
+    font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+    font-size:.82rem;
+    color:#b79b72;
+    line-height:1.7;
+  }
+  footer.colophon .sig{color:#d7b98d;font-size:1rem;}
+
+  @media (max-width:820px){
+    .sheet{padding:2.2rem 1.3rem 2rem;}
+    .ledger thead{display:none;}
+    .ledger,.ledger tbody,.ledger tr,.ledger td{display:block;width:100%;}
+    .ledger tr{
+      margin-bottom:1.3rem;
+      padding:.8rem .8rem .6rem;
+      border:2px solid rgba(58,36,16,.32);
+      border-radius:8px 12px 7px 13px / 11px 8px 13px 9px;
+      background:rgba(255,246,222,.18);
+    }
+    .ledger td{border:none;padding:.32rem 0;}
+    .ledger td::before{
+      content:attr(data-label);
+      display:block;
+      font-size:.68rem;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      color:var(--ink-fade);
+    }
+    .wax{width:64px;height:64px;right:1rem;bottom:1rem;}
+  }
+</style>
+</head>
+<body>
+
+<article class="sheet">
+  <div class="blot b1"></div>
+  <div class="blot b2"></div>
+  <div class="blot b3"></div>
+
+  <header>
+    <h1>The Tuskmaxxer Ledger</h1>
+    <div class="h1-sub">Volume III &mdash; Northpeak Campaign</div>
+    <div class="epigraph">&ldquo;Strength isn&rsquo;t inherited. It&rsquo;s graded.&rdquo;</div>
+    <div class="tusk-rule"><span>&#9672;</span><small>Mogruk Tuskmaw &mdash; The Top Orc</small><span>&#9672;</span></div>
+  </header>
+
+  <table class="ledger">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Frame</th>
+        <th>Jaw</th>
+        <th>Market Value</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="who" data-label="Name"><b>Vrondor Grumbledrum</b><i>Dwarf</i></td>
+        <td data-label="Frame Score (1&ndash;10)"><span class="score">6.5</span></td>
+        <td class="jaw" data-label="Jaw Rating">8/10 &mdash; good bone. The dwarven blood shows.</td>
+        <td class="market" data-label="Market Value">Mid-tier asset</td>
+        <td class="notes" data-label="Notes">Magic-user. Suspect class. Body can still be saved. Fix: lift heavy. Stand straight. Give him a mentor.</td>
+      </tr>
+      <tr>
+        <td class="who" data-label="Name"><b>Roberta &ldquo;Bobbi&rdquo; Nyx</b><i>Human</i></td>
+        <td data-label="Frame Score (1&ndash;10)"><span class="score">7.2</span></td>
+        <td class="jaw" data-label="Jaw Rating">7/10 &mdash; jaw is soft. The animal in her pays for it.</td>
+        <td class="market" data-label="Market Value">High-value female</td>
+        <td class="notes" data-label="Notes">Druid. Birds are a joke. Smells of fermented sap &mdash; I think she drinks it. Frame weak. Pull strong. Watch her.</td>
+      </tr>
+      <tr>
+        <td class="who" data-label="Name"><b>Scrubjay</b><i>Tiefling</i></td>
+        <td data-label="Frame Score (1&ndash;10)"><span class="score">5.1</span></td>
+        <td class="jaw" data-label="Jaw Rating">4/10 &mdash; bad blood. Horn markings drop the price.</td>
+        <td class="market" data-label="Market Value">Low-tier male</td>
+        <td class="notes" data-label="Notes">Eyes follow Bobbi. Feels too much. Fiend patron = poor investment. Drop her. Walk alone. Simp.</td>
+      </tr>
+      <tr>
+        <td class="who" data-label="Name"><b>Korruk Gorehide</b><i>Orc</i></td>
+        <td data-label="Frame Score (1&ndash;10)"><span class="score">8.7</span></td>
+        <td class="jaw" data-label="Jaw Rating">9/10 &mdash; the frame of a hunter.</td>
+        <td class="market" data-label="Market Value">Alpha candidate</td>
+        <td class="notes" data-label="Notes"><span class="flag">BETRAYAL FLAG</span> Sat under the Way of Tusks. Left it for weakness. Wild Heart oaths are rot against tusk law. Either shame him before all, or bring him back.</td>
+      </tr>
+      <tr>
+        <td class="who" data-label="Name"><b>Ura</b><i>Tabaxi</i></td>
+        <td data-label="Frame Score (1&ndash;10)"><span class="score">6.0</span></td>
+        <td class="jaw" data-label="Jaw Rating">5/10 &mdash; cat looks. No dominance in them.</td>
+        <td class="market" data-label="Market Value">Undisclosed utility</td>
+        <td class="notes" data-label="Notes">Rogue. Quiet. Too quiet. I have watched her work. She plays people. Useful ally if bought. Keep her out of my heart.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section class="map">
+    <h2>Relationship Map</h2>
+    <p class="sub">(drawn in margin)</p>
+    <svg class="map-svg" viewBox="0 0 720 430" role="img" aria-label="Hand-drawn relationship map linking Bobbi, Scrubjay, Ura, Vrondor, Korruk and Mogruk">
+      <path class="arrow" d="M205 74 C 300 62, 420 66, 505 70"/>
+      <path class="arrow" d="M505 70 l-13 -6 M505 70 l-13 6"/>
+      <path class="arrow" d="M505 70 C 420 66, 300 62, 205 74"/>
+      <path class="arrow" d="M205 74 l13 -6 M205 74 l13 6"/>
+      <text class="rel" x="288" y="56" transform="rotate(-2 288 56)">(devotion)</text>
+
+      <path class="arrow" d="M150 106 C 146 150, 148 190, 152 232"/>
+      <path class="arrow" d="M152 232 l-6 -12 M152 232 l6 -12"/>
+      <path class="arrow" d="M152 232 C 148 190, 146 150, 150 106"/>
+      <path class="arrow" d="M150 106 l-6 12 M150 106 l6 12"/>
+      <text class="rel" x="22" y="176" transform="rotate(-88 22 176)">(indifferent)</text>
+
+      <path class="arrow" d="M556 102 C 552 148, 554 188, 558 230"/>
+      <path class="arrow" d="M558 230 l-6 -12 M558 230 l6 -12"/>
+      <path class="arrow" d="M558 230 C 554 188, 552 148, 556 102"/>
+      <path class="arrow" d="M556 102 l-6 12 M556 102 l6 12"/>
+      <text class="rel" x="612" y="176" transform="rotate(88 612 176)">(desperate)</text>
+
+      <path class="arrowthin" d="M196 252 C 300 240, 420 244, 518 248"/>
+      <text class="rel" x="300" y="230" transform="rotate(-2 300 230)">(calculating)</text>
+
+      <path class="arrow" d="M200 284 C 226 322, 258 344, 292 366"/>
+      <path class="arrow" d="M292 366 l-13 -3 M292 366 l-9 -10"/>
+      <path class="arrow" d="M520 282 C 478 330, 420 360, 372 376"/>
+      <path class="arrow" d="M372 376 l12 -7 M372 376 l14 1"/>
+
+      <path class="arrow" d="M518 384 C 480 394, 440 392, 392 384"/>
+      <path class="arrow" d="M392 384 l12 -6 M392 384 l12 6"/>
+      <text class="rel" x="404" y="416" transform="rotate(-3 404 416)">(betrayal shame)</text>
+
+      <text class="name" x="120" y="60" transform="rotate(-2 120 60)">[Bobbi]</text>
+      <text class="name" x="524" y="58" transform="rotate(1 524 58)">[Scrubjay]</text>
+      <text class="name" x="116" y="250" transform="rotate(-1 116 250)">[Ura]</text>
+      <text class="name" x="526" y="248" transform="rotate(1 526 248)">[Vrondor]</text>
+      <text class="name" x="262" y="376" transform="rotate(-2 262 376)">[Korruk]</text>
+      <text class="name" x="524" y="390" transform="rotate(2 524 390)">[ME]</text>
+
+      <path d="M40 300 q 26 -10 52 0 q -24 12 -52 0" fill="none" stroke="#4a3320" stroke-width="1.4" opacity=".5"/>
+      <path d="M636 330 q 20 -8 40 2" fill="none" stroke="#4a3320" stroke-width="1.3" opacity=".45"/>
+    </svg>
+  </section>
+
+  <section class="obs">
+    <h2>Personal Observations</h2>
+    <p style="font-size:.82rem;color:var(--ink-fade);margin-top:-.4rem;">(last page, scrawled hastily)</p>
+    <p>&ldquo;These creatures fight together. They do not understand rank. Bobbi is the pack mother because she stands near, not because she leads. She drinks. She commands birds. She does not command men. That is why she lives &mdash; others stand in front of her.</p>
+    <p>Korruk knows it too. So he left. He felt the truth and had no words for it.</p>
+    <p>Scrubjay dies first. I have marked him.</p>
+    <p>Vrondor leads and does not know it. Dwarves endure. Do not forget.&rdquo;</p>
+  </section>
+
+  <p class="closing">If Cryovain kills us all, the ledger lives. Someone will find it. Someone will read.</p>
+
+  <div class="sign">
+    <div class="name">&mdash; Mogruk Tuskmaw<small>THE TOP ORC</small></div>
+    <div class="grade"><b>Grade:</b> B+ &bull; <b>Frame:</b> Stable &bull; <b>Will to Power:</b> Unbroken</div>
+  </div>
+
+  <div class="wax" aria-hidden="true"></div>
+</article>
+
+<footer class="colophon">
+  <div class="sig">The Tuskmaxxer Ledger &mdash; set down in the hand of Mogruk Tuskmaw</div>
+</footer>
+
+</body>
+</html>
